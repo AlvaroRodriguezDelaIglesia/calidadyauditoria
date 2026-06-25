@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Interactivo — Calidad y Auditoría de Sistemas de Información</title>
+<style>
+  :root{--bg:#0f172a; --card:#1e293b; --card2:#273449; --txt:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --okbg:#14532d; --bad:#ef4444; --badbg:#5f1a1a; --border:#334155; --gold:#fbbf24; --ia:#a78bfa;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+  .wrap{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:1.5rem;margin:.2em 0}
+  .sub{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+  .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px}
+  label{display:block;font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+  select,button{font-size:1rem;font-family:inherit}
+  select{width:100%;padding:10px 12px;border-radius:9px;border:1px solid var(--border);background:var(--card2);color:var(--txt);margin-bottom:14px}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:160px}
+  .chk{display:flex;align-items:center;gap:8px;color:var(--txt);font-size:.95rem;margin-bottom:14px;text-transform:none;letter-spacing:0}
+  .chk input{width:18px;height:18px;accent-color:var(--accent)}
+  .btn{cursor:pointer;border:none;border-radius:10px;padding:13px 20px;font-weight:600;background:var(--accent);color:#06283d;transition:.15s;width:100%}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--border)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .topbar{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:10px}
+  .prog{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .prog>i{display:block;height:100%;background:var(--accent);transition:width .3s}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tag{font-size:.72rem;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--accent);border:1px solid var(--border)}
+  .tag.ia{color:var(--ia)} .tag.real{color:var(--gold)}
+  .q{font-size:1.18rem;font-weight:600;margin:6px 0 18px}
+  .opt{display:block;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border-radius:11px;border:1px solid var(--border);background:var(--card2);color:var(--txt);cursor:pointer;transition:.12s;font-size:1rem}
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt:disabled{cursor:default}
+  .opt .ltr{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:7px;background:#0b1220;margin-right:10px;font-weight:700;font-size:.85rem}
+  .opt.correct{background:var(--okbg);border-color:var(--ok)}
+  .opt.correct .ltr{background:var(--ok);color:#04210f}
+  .opt.wrong{background:var(--badbg);border-color:var(--bad)}
+  .opt.wrong .ltr{background:var(--bad);color:#2c0606}
+  .just{background:#0b1220;border-left:3px solid var(--accent);padding:12px 14px;border-radius:8px;margin:14px 0;font-size:.95rem;color:#cbd5e1;display:none}
+  .just.show{display:block}
+  .just b{color:var(--accent)}
+  .nav{display:flex;gap:12px;margin-top:8px}
+  .result{text-align:center}
+  .score{font-size:3rem;font-weight:800;margin:.1em 0}
+  .score.good{color:var(--ok)} .score.mid{color:var(--gold)} .score.bad{color:var(--bad)}
+  .hidden{display:none}
+  .hint{font-size:.8rem;color:var(--muted);text-align:center;margin-top:14px}
+  kbd{background:var(--card2);border:1px solid var(--border);border-radius:5px;padding:1px 6px;font-size:.78rem}
+  .mini{font-size:.85rem;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📝 Test Interactivo — Calidad y Auditoría de Sistemas de Información</h1>
+  <div class="sub">43 preguntas reales del profesor/PPT + 36 preguntas IA similares para practicar. Funciona sin conexión.</div>
+  <div class="panel" id="config">
+    <label>Conjunto</label>
+    <select id="selSet"></select>
+    <label>Tema</label>
+    <select id="selTema"></select>
+    <div class="row"><div><label>Nº de preguntas</label><select id="selNum"><option value="0">Todas</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="50">50</option></select></div></div>
+    <label class="chk"><input type="checkbox" id="chkShuffleQ" checked> Barajar el orden de las preguntas</label>
+    <label class="chk"><input type="checkbox" id="chkShuffleO" checked> Barajar el orden de las opciones</label>
+    <button class="btn" id="btnStart">▶ Empezar test</button>
+    <div class="hint">Atajos: <kbd>1</kbd>–<kbd>4</kbd> para responder · <kbd>Enter</kbd> para siguiente</div>
+    <div class="mini" id="summary"></div>
+  </div>
+  <div class="panel hidden" id="quiz">
+    <div class="topbar"><span id="counter"></span><span id="liveScore"></span></div>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="badges" id="badges"></div>
+    <div class="q" id="qText"></div>
+    <div id="opts"></div>
+    <div class="just" id="just"></div>
+    <div class="nav"><button class="btn sec" id="btnQuit">Salir</button><button class="btn" id="btnNext" disabled>Siguiente →</button></div>
+  </div>
+  <div class="panel hidden result" id="result">
+    <h2>Resultado</h2><div class="score" id="scoreNum"></div><div id="scoreTxt" class="sub"></div><div id="scoreNota" class="sub"></div>
+    <div class="nav" style="flex-direction:column"><button class="btn" id="btnAgain">↻ Repetir mismo conjunto</button><button class="btn sec" id="btnFailed">🔁 Repasar solo las falladas</button><button class="btn sec" id="btnHome">🏠 Volver al inicio</button></div>
+  </div>
+</div>
+<script>
+const BANK = [
+ {
+  "t": "T2",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál de los siguientes roles es el responsable final, tanto a nivel empresarial como jurídico, de los activos de información en una organización?",
+  "o": [
+   "El administrador de seguridad",
+   "El usuario de la información",
+   "El propietario de la información",
+   "El supervisor"
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: El propietario de la información"
+ },
+ {
+  "t": "T2",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál es la diferencia entre un estándar y una directriz dentro de una política de seguridad?",
+  "o": [
+   "El estándar es opcional y la directriz es de obligado cumplimiento para todos los miembros de la organización",
+   "El estándar regula aspectos técnicos y la directriz regula aspectos legales de la",
+   "El estándar es de cumplimiento obligatorio dentro de la organización, mientras que la directriz es una recomendación no vinculante",
+   "No existe diferencia práctica; ambos términos se usan de forma intercambiable en el ámbito de la seguridad"
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: El estándar es de cumplimiento obligatorio dentro de la organización, mientras que la directriz es una recomendación no vinculante"
+ },
+ {
+  "t": "T2",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué condiciones deben darse simultáneamente para que exista riesgo en un sistema de información?",
+  "o": [
+   "Una amenaza, un ataque activo y un usuario malintencionado",
+   "Un activo, una vulnerabilidad y una amenaza",
+   "Una vulnerabilidad, un impacto económico y un incidente previo registrado",
+   "Un activo de alto valor, una política de seguridad deficiente y acceso externo a la red"
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: Un activo, una vulnerabilidad y una amenaza"
+ },
+ {
+  "t": "T2",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "En el análisis de compromisos (Trade-off Analysis), ¿qué equilibrio fundamental debe buscarse al diseñar un SGSI?",
+  "o": [
+   "Entre el coste de las licencias de software de seguridad y el presupuesto disponible del departamento TIC",
+   "Entre la protección de los activos de información y el mantenimiento de la operatividad y eficacia del negocio",
+   "Entre las exigencias legales de cumplimiento normativo y los intereses comerciales de la empresa",
+   "Entre la seguridad perimetral de la red y la seguridad física de las instalaciones"
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: Entre la protección de los activos de información y el mantenimiento de la operatividad y eficacia del negocio"
+ },
+ {
+  "t": "T3",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál de las siguientes configuraciones de servidores distribuye la carga de trabajo entre varios servidores activos?",
+  "o": [
+   "Cold-standby.",
+   "Hot-standby.",
+   "Balanceo de carga.",
+   "Backup incremental."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: Balanceo de carga."
+ },
+ {
+  "t": "T5",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál es el objetivo principal de un sistema de detección de intrusos (IDS)?",
+  "o": [
+   "Prevenir automáticamente todos los ataques.",
+   "Detectar ataques o actividades sospechosas en el sistema.",
+   "Cifrar la información almacenada en los servidores.",
+   "Gestionar permisos de acceso de los usuarios."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: Detectar ataques o actividades sospechosas en el sistema."
+ },
+ {
+  "t": "T3",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál es la principal diferencia entre criptografía simétrica y asimétrica?",
+  "o": [
+   "La criptografía simétrica utiliza dos claves y la asimétrica solo una.",
+   "La criptografía simétrica utiliza una única clave compartida, mientras que la asimétrica usa un par de claves pública y privada.",
+   "La criptografía asimétrica es más rápida que la simétrica para cifrar grandes volúmenes de datos.",
+   "La criptografía simétrica solo se usa para autenticación."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: La criptografía simétrica utiliza una única clave compartida, mientras que la asimétrica usa un par de claves pública y privada."
+ },
+ {
+  "t": "T3",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Para qué se utiliza principalmente la criptografía asimétrica en los sistemas de información?",
+  "o": [
+   "Para cifrar grandes volúmenes de datos.",
+   "Para realizar copias de seguridad.",
+   "Para la distribución de claves.",
+   "Para reemplazar completamente a la criptografía simétrica."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: Para la distribución de claves."
+ },
+ {
+  "t": "T3",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué característica debe cumplir una función hash segura?",
+  "o": [
+   "Que siempre produzca un resultado mayor que el mensaje original.",
+   "Que sea reversible para recuperar el mensaje original.",
+   "Que sea difícil encontrar dos mensajes distintos con el mismo hash.",
+   "Que utilice claves públicas para su funcionamiento."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: Que sea difícil encontrar dos mensajes distintos con el mismo hash."
+ },
+ {
+  "t": "T3",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué característica debe cumplir una función hash segura?",
+  "o": [
+   "Que siempre produzca un resultado mayor que el mensaje original.",
+   "Que sea reversible para recuperar el mensaje original.",
+   "Que sea difícil encontrar dos mensajes distintos con el mismo hash.",
+   "Que utilice claves públicas para su funcionamiento."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: Que sea difícil encontrar dos mensajes distintos con el mismo hash."
+ },
+ {
+  "t": "T4",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál es la principal diferencia entre un hub y un switch desde el punto de vista de la seguridad en redes LAN?",
+  "o": [
+   "El hub opera en la capa 3 OSI y el switch en la capa 2, lo que hace al hub más seguro.",
+   "El switch crea un dominio de colisión único para todos los nodos, facilitando el sniffing.",
+   "El hub comparte el medio entre todos los nodos, permitiendo a un sniffer capturar todo el tráfico.",
+   "No hay diferencias relevantes de seguridad entre ambos dispositivos."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: El hub comparte el medio entre todos los nodos, permitiendo a un sniffer capturar todo el tráfico."
+ },
+ {
+  "t": "T4",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuántas capas tiene el modelo TCP/IP en comparación con el modelo OSI?",
+  "o": [
+   "Tres capas, frente a las siete del modelo OSI.",
+   "Cuatro capas, frente a las siete del modelo OSI.",
+   "Cinco capas, igual que el modelo OSI simplificado.",
+   "Siete capas, igual que el modelo OSI."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: Cuatro capas, frente a las siete del modelo OSI."
+ },
+ {
+  "t": "T4",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué protocolo de seguridad Wi-Fi debe evitarse por sus graves problemas de seguridad?",
+  "o": [
+   "WEP (Wired Equivalent Privacy).",
+   "WPA2 (Wi-Fi Protected Access 2).",
+   "IEEE 802.11n.",
+   "PPTP (Point-to-Point Tunneling Protocol)."
+  ],
+  "c": 0,
+  "j": "La opción correcta es A: WEP (Wired Equivalent Privacy)."
+ },
+ {
+  "t": "T5",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál de los siguientes es un ejemplo de control técnico o lógico?",
+  "o": [
+   "La política de rotación de contraseñas y concienciación de empleados.",
+   "Las vallas perimetrales y sistemas de iluminación de zonas de riesgo.",
+   "Los cortafuegos, proxies y listas de control de acceso (ACL).",
+   "Los planes de evacuación ante incendios y los extintores."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: Los cortafuegos, proxies y listas de control de acceso (ACL)."
+ },
+ {
+  "t": "T7",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué diferencia principal existe entre el análisis de vulnerabilidades y el test de penetración?",
+  "o": [
+   "El análisis de vulnerabilidades explota fallos mientras que el pentesting solo los detecta.",
+   "El pentesting explota vulnerabilidades para comprobar si se pueden eludir las contramedidas del sistema.",
+   "El análisis de vulnerabilidades es más invasivo que el pentesting.",
+   "Ambos procesos son exactamente iguales."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: El pentesting explota vulnerabilidades para comprobar si se pueden eludir las contramedidas del sistema."
+ },
+ {
+  "t": "T7",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué se entiende por artefactos en el contexto del análisis forense digital?",
+  "o": [
+   "Programas utilizados para realizar auditorías.",
+   "Trazas o rastros que quedan en un sistema como resultado de actividades o eventos.",
+   "Copias de seguridad de los sistemas.",
+   "Protocolos de comunicación utilizados en redes."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: Trazas o rastros que quedan en un sistema como resultado de actividades o eventos."
+ },
+ {
+  "t": "T6",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué caracteriza a la auditoría externa?",
+  "o": [
+   "La realizan empleados del departamento de informática.",
+   "Se realiza de forma continua dentro de la empresa.",
+   "La realiza una entidad o profesional ajeno a la organización.",
+   "Solo evalúa procesos operativos."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: La realiza una entidad o profesional ajeno a la organización."
+ },
+ {
+  "t": "T6",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué tipo de auditoría se centra en analizar evidencias relacionadas con fraudes o conflictos legales?",
+  "o": [
+   "Auditoría operativa.",
+   "Auditoría forense.",
+   "Auditoría de certificación.",
+   "Auditoría de proceso."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: Auditoría forense."
+ },
+ {
+  "t": "T6",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué auditoría analiza la gestión completa de un sistema, incluyendo configuración, control de actividades y mantenimiento?",
+  "o": [
+   "Auditoría de producto.",
+   "Auditoría de proceso.",
+   "Auditoría de sistema.",
+   "Auditoría financiera."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: Auditoría de sistema."
+ },
+ {
+  "t": "T6",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál es la principal diferencia entre control interno y auditoría?",
+  "o": [
+   "El control interno se realiza de forma continua y la auditoría analiza un momento concreto de la actividad.",
+   "El control interno solo lo realizan auditores externos.",
+   "La auditoría se realiza diariamente y el control interno una vez al año.",
+   "No existe diferencia."
+  ],
+  "c": 0,
+  "j": "La opción correcta es A: El control interno se realiza de forma continua y la auditoría analiza un momento concreto de la actividad."
+ },
+ {
+  "t": "T8",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál es la diferencia entre XSS reflejado y XSS persistente?",
+  "o": [
+   "El XSS reflejado afecta a servidores Linux y el persistente a servidores Windows.",
+   "El XSS reflejado modifica la base de datos del servidor, mientras que el persistente no deja rastro.",
+   "El XSS reflejado modifica parámetros en la petición HTTP sin alterar el servidor, mientras que el persistente almacena código malicioso en el servidor.",
+   "No existe diferencia real entre ambos tipos; son denominaciones equivalentes."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: El XSS reflejado modifica parámetros en la petición HTTP sin alterar el servidor, mientras que el persistente almacena código malicioso en el servidor."
+ },
+ {
+  "t": "T9",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál es el objetivo principal del comité de auditoría dentro de una organización?",
+  "o": [
+   "Sustituir a los CEOs en la toma de decisiones estratégicas sobre los sistemas de información.",
+   "Desarrollar directamente las mejoras técnicas detectadas tras el proceso de auditoría.",
+   "Asesorar sobre controles internos, prioridades y medios de protección de activos.",
+   "Realizar exclusivamente auditorías externas cuando la dirección ejecutiva lo considere necesario."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: Asesorar sobre controles internos, prioridades y medios de protección de activos."
+ },
+ {
+  "t": "T9",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál es la principal ventaja de las herramientas DAST frente a las SAST en el análisis de seguridad del software?",
+  "o": [
+   "DAST analiza el código fuente sin necesidad de ejecutar el programa, lo que lo hace más rápido.",
+   "DAST permite detectar vulnerabilidades que pasaron inadvertidas en el análisis estático y se aplica durante la ejecución del sistema.",
+   "DAST es más económica que SAST y no requiere personal especializado.",
+   "DAST sustituye completamente a SAST, por lo que no es necesario emplear ambas herramientas."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: DAST permite detectar vulnerabilidades que pasaron inadvertidas en el análisis estático y se aplica durante la ejecución del sistema."
+ },
+ {
+  "t": "T10",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "En el Plan de Continuidad de Negocio, ¿quién tiene la última palabra sobre cualquier decisión que afecta a la gestión y configuración del BCP y es el último responsable de cara a las instancias jurídicas o gubernamentales?",
+  "o": [
+   "El comité BCP, formado por representantes de todas las áreas.",
+   "Los desarrolladores de los planes de contingencia.",
+   "El responsable del departamento TIC (CIO).",
+   "El gestor senior."
+  ],
+  "c": 3,
+  "j": "La opción correcta es D: El gestor senior."
+ },
+ {
+  "t": "T10",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "En el contexto del PCN, ¿cómo se denomina una violación intencionada o no del flujo de funcionamiento normal de un sistema de información?",
+  "o": [
+   "Catástrofe.",
+   "Desastre.",
+   "Incidente crítico.",
+   "Interrupción."
+  ],
+  "c": 3,
+  "j": "La opción correcta es D: Interrupción."
+ },
+ {
+  "t": "T10",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál de las siguientes opciones describe correctamente el arranque en frío como modalidad de recuperación ante desastres?",
+  "o": [
+   "Proporciona ordenadores, servidores y todo el equipamiento necesario, sincronizado con el sistema original.",
+   "Replica todo excepto las aplicaciones del sistema original, requiriendo instalación de software al producirse el desastre.",
+   "Solo ofrece suministro eléctrico, calefacción y aire acondicionado, sin equipamiento informático.",
+   "Es la opción más cara pero garantiza la recuperación más rápida."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: Solo ofrece suministro eléctrico, calefacción y aire acondicionado, sin equipamiento informático."
+ },
+ {
+  "t": "T9",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "En el análisis de riesgos, ¿cuál de las siguientes estrategias implica que la organización no adopta ninguna contramedida?",
+  "o": [
+   "Reducir el riesgo.",
+   "Transferir el riesgo.",
+   "Asumir el riesgo.",
+   "Evitar el riesgo."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: Asumir el riesgo."
+ },
+ {
+  "t": "T8",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué vulnerabilidad aprovecha una deficiente gestión de sesiones de usuario para realizar acciones no autorizadas en una aplicación web?",
+  "o": [
+   "Inyección SQL.",
+   "Local File Inclusion (LFI).",
+   "Cross Site Scripting (XSS).",
+   "Cross Site Request Forgery (CSRF)."
+  ],
+  "c": 3,
+  "j": "La opción correcta es D: Cross Site Request Forgery (CSRF)."
+ },
+ {
+  "t": "T2",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál de los siguientes roles es el responsable final, tanto a nivel empresarial como jurídico, de los activos de información en una organización?",
+  "o": [
+   "El administrador de seguridad.",
+   "El usuario de la información.",
+   "El propietario de la información.",
+   "El supervisor."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: El propietario de la información."
+ },
+ {
+  "t": "T11",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál es la diferencia entre un hacker y un cracker?",
+  "o": [
+   "El hacker actúa siempre con fines económicos, mientras que el cracker lo hace por curiosidad.",
+   "El hacker identifica vulnerabilidades para plantear soluciones, mientras que el cracker las busca para aprovecharse de ellas.",
+   "El hacker trabaja para empresas privadas y el cracker para gobiernos.",
+   "No existe ninguna diferencia; ambos términos son sinónimos en el ámbito de la ciberseguridad."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: El hacker identifica vulnerabilidades para plantear soluciones, mientras que el cracker las busca para aprovecharse de ellas."
+ },
+ {
+  "t": "T9",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué diferencia fundamental existe entre las pruebas de cumplimiento y las pruebas sustantivas en una auditoría?",
+  "o": [
+   "Las pruebas de cumplimiento solo se aplican a sistemas Linux y las sustantivas a sistemas Windows.",
+   "Las pruebas de cumplimiento verifican la presencia de ítems, mientras que las sustantivas confirman el contenido e integridad de la evidencia.",
+   "Las pruebas sustantivas siempre preceden a las de cumplimiento en el proceso de auditoría.",
+   "No existe diferencia real; ambas buscan identificar irregularidades en los sistemas auditados."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: Las pruebas de cumplimiento verifican la presencia de ítems, mientras que las sustantivas confirman el contenido e integridad de la evidencia."
+ },
+ {
+  "t": "T2",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál es la diferencia entre un estándar y una directriz dentro de una política de seguridad?",
+  "o": [
+   "El estándar es opcional y la directriz es de obligado cumplimiento para todos los miembros de la organización.",
+   "El estándar regula aspectos técnicos y la directriz regula aspectos legales de la seguridad.",
+   "El estándar es de cumplimiento obligatorio dentro de la organización, mientras que la directriz es una recomendación no vinculante.",
+   "No existe diferencia práctica; ambos términos se usan de forma intercambiable en el ámbito de la seguridad."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: El estándar es de cumplimiento obligatorio dentro de la organización, mientras que la directriz es una recomendación no vinculante."
+ },
+ {
+  "t": "T11",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿En qué se diferencia fundamentalmente el análisis forense de la auditoría informática?",
+  "o": [
+   "El análisis forense evalúa el estado completo de un SGSI, mientras que la auditoría se limita a un incidente concreto.",
+   "El análisis forense opera de forma continua en el tiempo, mientras que la auditoría se circunscribe a un momento puntual.",
+   "El análisis forense tiene carácter probatorio, mientras que la auditoría valida el estado general de seguridad de un sistema.",
+   "El análisis forense no requiere la intervención de especialistas, al contrario que la auditoría informática."
+  ],
+  "c": 2,
+  "j": "La opción correcta es C: El análisis forense tiene carácter probatorio, mientras que la auditoría valida el estado general de seguridad de un sistema."
+ },
+ {
+  "t": "T11",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué tipo de auditoría se centra en analizar evidencias relacionadas con fraudes o conflictos legales?",
+  "o": [
+   "Auditoría operativa.",
+   "Auditoría forense.",
+   "Auditoría de certificación.",
+   "Auditoría de proceso."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: Auditoría forense."
+ },
+ {
+  "t": "T11",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Cuál de las siguientes afirmaciones describe correctamente las dos grandes categorías en que se clasifican los delitos informáticos?",
+  "o": [
+   "Delitos contra personas físicas y delitos contra personas jurídicas.",
+   "Delitos como medio o instrumento para delinquir, y delitos dirigidos contra el propio sistema informático como fin u objetivo.",
+   "Delitos penales y delitos administrativos.",
+   "Delitos internos cometidos por empleados y delitos externos cometidos por terceros."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: Delitos como medio o instrumento para delinquir, y delitos dirigidos contra el propio sistema informático como fin u objetivo."
+ },
+ {
+  "t": "T7",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "¿Qué se entiende por artefactos en el contexto del análisis forense digital?",
+  "o": [
+   "Programas utilizados para realizar auditorías.",
+   "Trazas o rastros que quedan en un sistema como resultado de actividades o eventos.",
+   "Copias de seguridad de los sistemas.",
+   "Protocolos de comunicación utilizados en redes."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: Trazas o rastros que quedan en un sistema como resultado de actividades o eventos."
+ },
+ {
+  "t": "T11",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "Según el Código Penal español, ¿qué conducta se considera fraude informático de acuerdo con el artículo 248?",
+  "o": [
+   "La destrucción o alteración de datos y programas contenidos en redes o sistemas informáticos ajenos.",
+   "La obtención de un lucro ilícito mediante manipulación informática que consiga una transferencia no consentida de cualquier activo patrimonial en perjuicio de tercero.",
+   "El acceso no autorizado a sistemas informáticos ajenos con el fin de obtener información confidencial.",
+   "La distribución de software malicioso destinado a inutilizar equipos informáticos de terceros."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: La obtención de un lucro ilícito mediante manipulación informática que consiga una transferencia no consentida de cualquier activo patrimonial en perjuicio de tercero."
+ },
+ {
+  "t": "T11",
+  "src": "Profesor DOCX",
+  "kind": "real",
+  "q": "En el contexto de la investigación forense, ¿qué información debe registrarse obligatoriamente al identificar y localizar una evidencia digital?",
+  "o": [
+   "El coste económico estimado del daño causado, la identidad del sospechoso y el sistema operativo del equipo afectado.",
+   "La hora en que se obtuvo la evidencia, la identidad de quien la descubrió, de quien la protegió y de quien la controló o mantiene su posesión.",
+   "El tipo de delito cometido, la normativa legal aplicable y los sistemas informáticos implicados en el incidente.",
+   "El nombre del perito responsable, el juzgado competente y la fecha estimada del incidente."
+  ],
+  "c": 1,
+  "j": "La opción correcta es B: La hora en que se obtuvo la evidencia, la identidad de quien la descubrió, de quien la protegió y de quien la controló o mantiene su posesión."
+ },
+ {
+  "t": "T12",
+  "src": "Tema 12 PDF",
+  "kind": "real",
+  "q": "Según la ISO 38500, ¿qué establece el principio de Adquisición en el gobierno de las TIC?",
+  "o": [
+   "Que las políticas TIC deben demostrar respeto por el factor humano y coordinarse con la gestión de recursos humanos.",
+   "Que las distintas tecnologías y su uso deben contribuir al desarrollo de la organización de modo eficiente y con calidad de servicio adecuada.",
+   "Que la compra de nuevas tecnologías responde siempre a un análisis previo basado en la transparencia y el equilibrio entre costes y riesgos a corto y largo plazo.",
+   "Que la adquisición de nuevas tecnologías deben cumplir con todas las leyes y normativas vigentes, con políticas y procedimientos internos claramente definidos."
+  ],
+  "c": 2,
+  "j": "El principio de Adquisición exige evaluar previamente las compras TIC con transparencia y equilibrio coste-riesgo."
+ },
+ {
+  "t": "T12",
+  "src": "Tema 12 PDF",
+  "kind": "real",
+  "q": "¿Cuál es la diferencia fundamental entre la gobernanza TIC y la gestión TIC según la ISO/IEC 38500?",
+  "o": [
+   "La gobernanza TIC se ocupa de los aspectos técnicos del sistema, mientras que la gestión TIC se enfoca en los aspectos estratégicos y normativos.",
+   "La gobernanza TIC no está restringida al presente del dominio interno de la organización, mientras que la gestión es el sistema de procesos y controles para alcanzar los objetivos estratégicos.",
+   "La gestión TIC opera a nivel de consejo de administración, mientras que la gobernanza TIC se ejecuta en el nivel operativo de los departamentos de sistemas.",
+   "Ambos conceptos son equivalentes y se usan indistintamente en el marco de la norma ISO/IEC 38500."
+  ],
+  "c": 1,
+  "j": "La gobernanza mira al uso actual y futuro de las TIC y a la dirección estratégica; la gestión ejecuta procesos y controles operativos."
+ },
+ {
+  "t": "T12",
+  "src": "Tema 12 PDF",
+  "kind": "real",
+  "q": "¿Qué certificación profesional está directamente asociada a ISACA y es considerada la principal referencia en el ámbito de la auditoría de sistemas de información?",
+  "o": [
+   "CISSP, vinculada al consorcio internacional (ISC)² y orientada a la seguridad de sistemas de información.",
+   "CGEIT, orientada a la gobernanza de las tecnologías de la información en entornos empresariales.",
+   "CISA, certificación de auditores de sistemas de información.",
+   "ISO 27001, que acredita a los profesionales en la gestión de la seguridad de la información."
+  ],
+  "c": 2,
+  "j": "CISA es la certificación de ISACA de referencia para auditores de sistemas de información."
+ },
+ {
+  "t": "T12",
+  "src": "Tema 12 PDF",
+  "kind": "real",
+  "q": "¿Cuál de las siguientes afirmaciones describe correctamente la gobernanza corporativa según la OCDE?",
+  "o": [
+   "Es el proceso mediante el cual el consejo de administración asegura el logro sostenido de los objetivos de la organización, protege su patrimonio y ofrece transparencia a todos los grupos de interesados.",
+   "Es el conjunto de principios técnicos que regulan la adquisición y gestión de activos TIC en una organización.",
+   "Es el sistema que anticipa problemas y soluciones de negocio, operando de forma ex ante para alinear las metas empresariales con los recursos disponibles.",
+   "Es el mecanismo de control interno que verifica el cumplimiento de los estándares ISO en materia de seguridad de la información."
+  ],
+  "c": 0,
+  "j": "La OCDE define el gobierno corporativo como el proceso por el que el consejo asegura objetivos, patrimonio e intereses de los grupos interesados con transparencia."
+ },
+ {
+  "t": "T12",
+  "src": "Tema 12 PDF",
+  "kind": "real",
+  "q": "Según la norma ISO/IEC 38500:2008, ¿qué se entiende por gobernanza de las tecnologías de la información?",
+  "o": [
+   "El conjunto de procedimientos técnicos que regulan la instalación y mantenimiento de los sistemas informáticos de una organización.",
+   "El sistema por el que se dirigen y controlan los usos actuales y futuros de las TIC dentro de una organización.",
+   "El marco normativo exclusivamente estatal que regula el uso de las TIC en los servicios públicos.",
+   "El proceso de gestión operativa de los recursos tecnológicos para garantizar la continuidad del negocio."
+  ],
+  "c": 1,
+  "j": "ISO/IEC 38500 define la gobernanza TIC como el sistema por el que se dirigen y controlan los usos actuales y futuros de las TIC."
+ },
+ {
+  "t": "T1",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué dimensión de la tríada CID se ve afectada cuando un usuario no autorizado puede leer información confidencial?",
+  "o": [
+   "Disponibilidad",
+   "Integridad",
+   "Confidencialidad",
+   "Trazabilidad"
+  ],
+  "c": 2,
+  "j": "La confidencialidad impide el acceso o divulgación no autorizados."
+ },
+ {
+  "t": "T1",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué dimensión de seguridad garantiza que los datos no hayan sido modificados sin autorización?",
+  "o": [
+   "Integridad",
+   "Disponibilidad",
+   "Autenticación",
+   "No repudio"
+  ],
+  "c": 0,
+  "j": "La integridad asegura que la información permanece completa y no alterada."
+ },
+ {
+  "t": "T1",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Cuál de las siguientes opciones refleja mejor la auditabilidad o trazabilidad?",
+  "o": [
+   "Cifrar una base de datos",
+   "Registrar quién accede, cuándo y qué acción realiza",
+   "Eliminar datos obsoletos",
+   "Bloquear puertos no utilizados"
+  ],
+  "c": 1,
+  "j": "La trazabilidad se apoya en logs que permiten reconstruir acciones."
+ },
+ {
+  "t": "T2",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "En seguridad, ¿qué elemento representa una debilidad interna que podría ser explotada?",
+  "o": [
+   "Amenaza",
+   "Vulnerabilidad",
+   "Impacto",
+   "Riesgo residual"
+  ],
+  "c": 1,
+  "j": "Una vulnerabilidad es una debilidad o falta de control del sistema u organización."
+ },
+ {
+  "t": "T2",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Cuál es la relación correcta para que exista riesgo?",
+  "o": [
+   "Activo + amenaza + vulnerabilidad",
+   "Activo + cifrado + backup",
+   "Amenaza + firewall + política",
+   "Vulnerabilidad + auditoría + certificado"
+  ],
+  "c": 0,
+  "j": "El riesgo surge cuando una amenaza puede explotar una vulnerabilidad sobre un activo."
+ },
+ {
+  "t": "T2",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué busca el análisis de trade-off al diseñar controles de seguridad?",
+  "o": [
+   "Eliminar todo riesgo sin considerar coste",
+   "Equilibrar protección y operatividad del negocio",
+   "Reducir únicamente el gasto en TIC",
+   "Sustituir todos los controles físicos por lógicos"
+  ],
+  "c": 1,
+  "j": "El SGSI debe reducir riesgos sin perjudicar de forma excesiva la eficacia del negocio."
+ },
+ {
+  "t": "T3",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué técnica permite comprobar que un documento no ha cambiado comparando resúmenes criptográficos?",
+  "o": [
+   "Hash",
+   "Backup incremental",
+   "Balanceo de carga",
+   "NAT"
+  ],
+  "c": 0,
+  "j": "Las funciones hash generan huellas para verificar integridad."
+ },
+ {
+  "t": "T3",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué clave se utiliza para generar una firma digital?",
+  "o": [
+   "Clave pública del receptor",
+   "Clave privada del firmante",
+   "Clave de sesión compartida",
+   "Clave pública de cualquier usuario"
+  ],
+  "c": 1,
+  "j": "La firma se genera cifrando el hash con la clave privada del firmante."
+ },
+ {
+  "t": "T3",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Por qué suele combinarse criptografía asimétrica con simétrica?",
+  "o": [
+   "Porque la simétrica sirve para distribuir claves y la asimétrica para cifrar masivamente",
+   "Porque la asimétrica intercambia claves y la simétrica cifra datos de forma eficiente",
+   "Porque ambas tienen la misma velocidad",
+   "Porque la simétrica proporciona firma digital"
+  ],
+  "c": 1,
+  "j": "La asimétrica facilita intercambio/autenticación y la simétrica aporta rapidez para grandes volúmenes."
+ },
+ {
+  "t": "T4",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué dispositivo de red separa dominios de colisión y resulta más seguro que un hub?",
+  "o": [
+   "Hub",
+   "Switch",
+   "Repetidor",
+   "Concentrador pasivo"
+  ],
+  "c": 1,
+  "j": "El switch envía tráfico al puerto correspondiente y reduce el sniffing frente al hub."
+ },
+ {
+  "t": "T4",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué modelo de cortafuegos analiza el contenido de las comunicaciones a nivel de aplicación?",
+  "o": [
+   "Filtrado de paquetes",
+   "Proxy de aplicación",
+   "Proxy de circuito",
+   "Hub perimetral"
+  ],
+  "c": 1,
+  "j": "El proxy de aplicación opera en capa 7 y puede inspeccionar protocolos como HTTP."
+ },
+ {
+  "t": "T4",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué tecnología se recomienda para acceso remoto seguro a la red interna?",
+  "o": [
+   "Telnet directo",
+   "VPN",
+   "WEP",
+   "FTP anónimo"
+  ],
+  "c": 1,
+  "j": "La VPN protege el tráfico remoto mediante túneles, cifrado y autenticación."
+ },
+ {
+  "t": "T5",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué tipo de control es un sistema IDS?",
+  "o": [
+   "Preventivo",
+   "Detectivo",
+   "Correctivo",
+   "Disuasorio exclusivamente"
+  ],
+  "c": 1,
+  "j": "El IDS detecta eventos o patrones sospechosos tras o durante su aparición."
+ },
+ {
+  "t": "T5",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Cuál de los siguientes es un control físico?",
+  "o": [
+   "ACL",
+   "Cifrado",
+   "CCTV y control de accesos",
+   "TLS"
+  ],
+  "c": 2,
+  "j": "CCTV y control de accesos protegen físicamente instalaciones y activos."
+ },
+ {
+  "t": "T5",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué control interno evita que una persona controle por completo un proceso crítico?",
+  "o": [
+   "Separación de funciones",
+   "Compresión de datos",
+   "Hashing",
+   "Balanceo de carga"
+  ],
+  "c": 0,
+  "j": "La separación de funciones reparte responsabilidades para prevenir fraude y errores."
+ },
+ {
+  "t": "T6",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué diferencia principal caracteriza a la auditoría externa frente a la interna?",
+  "o": [
+   "La externa es realizada por un profesional independiente",
+   "La externa siempre es diaria",
+   "La interna informa al público general",
+   "La externa solo revisa un departamento"
+  ],
+  "c": 0,
+  "j": "La auditoría externa la realiza un tercero independiente con mayor grado de independencia."
+ },
+ {
+  "t": "T6",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué auditoría compara el producto final con sus especificaciones de diseño?",
+  "o": [
+   "Auditoría de sistema",
+   "Auditoría de producto",
+   "Auditoría operacional",
+   "Auditoría forense"
+  ],
+  "c": 1,
+  "j": "La auditoría de producto verifica atributos del software final frente al diseño."
+ },
+ {
+  "t": "T6",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué auditoría evalúa la gestión completa del entorno, configuración y controles del sistema?",
+  "o": [
+   "Auditoría de sistema",
+   "Auditoría de producto",
+   "Auditoría financiera",
+   "Auditoría de certificación únicamente"
+  ],
+  "c": 0,
+  "j": "La auditoría de sistema es la más amplia de las auditorías TI."
+ },
+ {
+  "t": "T7",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué herramienta se asocia al fingerprinting activo?",
+  "o": [
+   "p0f",
+   "Nmap",
+   "WHOIS pasivo",
+   "Redes sociales"
+  ],
+  "c": 1,
+  "j": "Nmap genera tráfico para descubrir puertos, servicios y sistema operativo."
+ },
+ {
+  "t": "T7",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué técnica busca obtener un mapa general de la red de una organización?",
+  "o": [
+   "Fingerprinting",
+   "Footprinting",
+   "Fuzzing",
+   "Hashing"
+  ],
+  "c": 1,
+  "j": "El footprinting recopila información global sobre infraestructura, dominios, rangos y servicios."
+ },
+ {
+  "t": "T7",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué caracteriza al fingerprinting pasivo?",
+  "o": [
+   "Genera paquetes contra el objetivo",
+   "No analiza tráfico",
+   "Escucha tráfico existente sin generar comunicaciones propias",
+   "Solo sirve para cifrar datos"
+  ],
+  "c": 2,
+  "j": "El pasivo captura tráfico existente y es más discreto."
+ },
+ {
+  "t": "T8",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué vulnerabilidad permite ejecutar código JavaScript en el navegador de otro usuario?",
+  "o": [
+   "SQL Injection",
+   "XSS",
+   "CSRF",
+   "RPO"
+  ],
+  "c": 1,
+  "j": "XSS consiste en inyectar scripts que se ejecutan en el cliente."
+ },
+ {
+  "t": "T8",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué medida técnica resulta más adecuada para filtrar intentos de inyección SQL en tráfico HTTP?",
+  "o": [
+   "WAF",
+   "SAI",
+   "Hub",
+   "Cold site"
+  ],
+  "c": 0,
+  "j": "El WAF inspecciona peticiones de aplicación y bloquea patrones maliciosos."
+ },
+ {
+  "t": "T8",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué vulnerabilidad aprovecha que el usuario ya está autenticado para ejecutar acciones no autorizadas?",
+  "o": [
+   "CSRF",
+   "LFI",
+   "Fingerprinting",
+   "Hash collision"
+  ],
+  "c": 0,
+  "j": "CSRF abusa de la sesión autenticada para enviar peticiones no deseadas."
+ },
+ {
+  "t": "T9",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué técnica introduce datos aleatorios o inválidos para observar fallos en una aplicación?",
+  "o": [
+   "Fuzzing",
+   "SAST",
+   "RBAC",
+   "OLAP"
+  ],
+  "c": 0,
+  "j": "El fuzzing prueba entradas inesperadas para descubrir errores y vulnerabilidades."
+ },
+ {
+  "t": "T9",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué análisis examina el código sin ejecutar el programa?",
+  "o": [
+   "DAST",
+   "SAST",
+   "BCP",
+   "SCARF exclusivamente"
+  ],
+  "c": 1,
+  "j": "SAST revisa código fuente u objeto en reposo, sin ejecución."
+ },
+ {
+  "t": "T9",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué herramienta de auditoría permite monitorizar transacciones seleccionadas en producción de forma continua?",
+  "o": [
+   "SCARF/EAM",
+   "WEP",
+   "3DES",
+   "Cold-standby"
+  ],
+  "c": 0,
+  "j": "SCARF/EAM captura transacciones según criterios de auditoría sin interrumpir la operación."
+ },
+ {
+  "t": "T10",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué métrica define el tiempo máximo para recuperar un servicio tras un incidente?",
+  "o": [
+   "RPO",
+   "RTO",
+   "ALE",
+   "EF"
+  ],
+  "c": 1,
+  "j": "RTO es el tiempo objetivo de recuperación."
+ },
+ {
+  "t": "T10",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué modalidad de respaldo está completamente equipada y lista para operar casi de inmediato?",
+  "o": [
+   "Arranque en frío",
+   "Arranque en caliente",
+   "Backup manual",
+   "Archivo histórico"
+  ],
+  "c": 1,
+  "j": "El hot site o arranque en caliente tiene infraestructura y datos preparados para activación rápida."
+ },
+ {
+  "t": "T10",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué plan se centra de forma más técnica en restaurar sistemas TIC tras un desastre?",
+  "o": [
+   "PCN/BCP",
+   "DRP/PRD",
+   "Código ético",
+   "Política de cookies"
+  ],
+  "c": 1,
+  "j": "El DRP concreta cómo recuperar tecnología e infraestructuras que soportan el negocio."
+ },
+ {
+  "t": "T11",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué principio forense se resume como “cada contacto deja un rastro”?",
+  "o": [
+   "Daubert",
+   "Locard",
+   "Mínimo privilegio",
+   "No repudio"
+  ],
+  "c": 1,
+  "j": "Locard establece que toda interacción deja o intercambia evidencias."
+ },
+ {
+  "t": "T11",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué elemento permite demostrar que una evidencia digital no ha sido alterada?",
+  "o": [
+   "Hash de verificación",
+   "Dirección IP pública",
+   "Nombre del usuario",
+   "Tipo de monitor"
+  ],
+  "c": 0,
+  "j": "El hash permite comprobar integridad de la evidencia adquirida."
+ },
+ {
+  "t": "T11",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué tipo de análisis tiene finalidad probatoria ante una autoridad legal?",
+  "o": [
+   "Análisis forense",
+   "Auditoría de producto",
+   "Balanceo de carga",
+   "Fuzzing funcional"
+  ],
+  "c": 0,
+  "j": "El análisis forense recopila y preserva evidencias con valor probatorio."
+ },
+ {
+  "t": "T12",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Cuál de los siguientes es un principio de la ISO/IEC 38500?",
+  "o": [
+   "Responsabilidad",
+   "Inyección",
+   "Sniffing",
+   "Hashing"
+  ],
+  "c": 0,
+  "j": "ISO/IEC 38500 incluye Responsabilidad, Estrategia, Adquisición, Rendimiento, Conformidad y Factor humano."
+ },
+ {
+  "t": "T12",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué organismo está asociado al marco COBIT y a la certificación CISA?",
+  "o": [
+   "ISACA",
+   "(ISC)²",
+   "AENOR únicamente",
+   "RAE"
+  ],
+  "c": 0,
+  "j": "ISACA mantiene COBIT y certificaciones como CISA y CGEIT."
+ },
+ {
+  "t": "T12",
+  "src": "IA similares",
+  "kind": "ia",
+  "q": "¿Qué estándar está orientado al gobierno de las TIC?",
+  "o": [
+   "ISO/IEC 38500",
+   "ISO 22301",
+   "WPA2",
+   "RC4"
+  ],
+  "c": 0,
+  "j": "ISO/IEC 38500 es el marco principal para gobernanza TIC."
+ }
+];
+const TEMAS = {
+ "T1": "Tema 1 · Introducción a los SGSI",
+ "T2": "Tema 2 · Planificación de la Seguridad",
+ "T3": "Tema 3 · Protección I: información almacenada",
+ "T4": "Tema 4 · Protección II: información en tránsito",
+ "T5": "Tema 5 · Controles internos SGSI",
+ "T6": "Tema 6 · Tipos de auditoría",
+ "T7": "Tema 7 · Recolección de información",
+ "T8": "Tema 8 · Vulnerabilidades y tráfico",
+ "T9": "Tema 9 · Proceso de auditoría",
+ "T10": "Tema 10 · Continuidad y recuperación",
+ "T11": "Tema 11 · Marco legal y forense",
+ "T12": "Tema 12 · Organismos y certificaciones"
+};
+let quizSet=[], idx=0, score=0, failed=[], answered=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function count(fn){return BANK.filter(fn).length;}
+function addOpt(sel,value,text){const o=document.createElement('option');o.value=value;o.textContent=text;sel.appendChild(o);}
+function initMenu(){
+ const s=$('selSet'); addOpt(s,'all','Todo el banco ('+BANK.length+')'); addOpt(s,'real','Solo reales profesor/PPT ('+count(q=>q.kind==='real')+')'); addOpt(s,'docx','Solo reales del DOCX ('+count(q=>q.src==='Profesor DOCX')+')'); addOpt(s,'tema12real','Solo reales Tema 12 PDF ('+count(q=>q.src==='Tema 12 PDF')+')'); addOpt(s,'ia','Solo IA similares ('+count(q=>q.kind==='ia')+')');
+ const t=$('selTema'); addOpt(t,'all','Todos los temas'); Object.keys(TEMAS).forEach(k=>addOpt(t,k,TEMAS[k]+' ('+count(q=>q.t===k)+')'));
+ $('summary').textContent='Reales DOCX: '+count(q=>q.src==='Profesor DOCX')+' · Reales Tema 12: '+count(q=>q.src==='Tema 12 PDF')+' · IA similares: '+count(q=>q.kind==='ia')+' · Total: '+BANK.length;
+}
+function buildSet(){
+ const set=$('selSet').value, tema=$('selTema').value; let pool=BANK.slice();
+ if(set==='real') pool=pool.filter(q=>q.kind==='real');
+ if(set==='docx') pool=pool.filter(q=>q.src==='Profesor DOCX');
+ if(set==='tema12real') pool=pool.filter(q=>q.src==='Tema 12 PDF');
+ if(set==='ia') pool=pool.filter(q=>q.kind==='ia');
+ if(tema!=='all') pool=pool.filter(q=>q.t===tema);
+ if($('chkShuffleQ').checked) pool=shuffle(pool);
+ const num=parseInt($('selNum').value,10); if(num>0) pool=pool.slice(0,num);
+ return pool.map(q=>{ let order=[0,1,2,3]; if($('chkShuffleO').checked) order=shuffle(order); return {q:q.q,t:q.t,src:q.src,kind:q.kind,j:q.j,opts:order.map(i=>q.o[i]),correct:order.indexOf(q.c)}; });
+}
+function start(set){quizSet=set;idx=0;score=0;failed=[];$('config').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');render();}
+function render(){answered=false; const item=quizSet[idx]; $('counter').textContent='Pregunta '+(idx+1)+' de '+quizSet.length; $('liveScore').textContent='Aciertos: '+score; $('progBar').style.width=(idx/quizSet.length*100)+'%'; $('badges').innerHTML='<span class="tag">'+TEMAS[item.t]+'</span><span class="tag '+(item.kind==='ia'?'ia':'real')+'">'+item.src+'</span>'; $('qText').textContent=item.q; const letters=['A','B','C','D']; $('opts').innerHTML=item.opts.map((o,i)=>'<button class="opt" data-i="'+i+'"><span class="ltr">'+letters[i]+'</span>'+o+'</button>').join(''); Array.from($('opts').children).forEach(b=>b.onclick=()=>choose(parseInt(b.dataset.i,10))); $('just').className='just'; $('just').innerHTML=''; $('btnNext').disabled=true; $('btnNext').textContent=(idx===quizSet.length-1)?'Ver resultado →':'Siguiente →';}
+function choose(i){if(answered) return; answered=true; const item=quizSet[idx], btns=Array.from($('opts').children); btns.forEach(b=>b.disabled=true); btns[item.correct].classList.add('correct'); if(i===item.correct) score++; else {btns[i].classList.add('wrong'); failed.push(item);} $('liveScore').textContent='Aciertos: '+score; $('just').className='just show'; $('just').innerHTML='<b>Respuesta correcta: '+['A','B','C','D'][item.correct]+'.</b> '+item.j; $('btnNext').disabled=false;}
+function next(){if(idx<quizSet.length-1){idx++; render();} else finish();}
+function finish(){$('quiz').classList.add('hidden');$('result').classList.remove('hidden'); const total=quizSet.length, pct=Math.round(score/total*100); const el=$('scoreNum'); el.textContent=score+' / '+total+' ('+pct+'%)'; el.className='score '+(pct>=70?'good':pct>=50?'mid':'bad'); $('scoreTxt').textContent=pct>=70?'Muy bien.':'Vas bien, repasa las falladas.'; const nota=Math.max(0, score - failed.length*0.25)/total*10; $('scoreNota').textContent='Nota tipo test (fallo resta 25%): '+nota.toFixed(2)+' / 10'; $('btnFailed').style.display=failed.length?'block':'none';}
+function home(){$('quiz').classList.add('hidden');$('result').classList.add('hidden');$('config').classList.remove('hidden');}
+$('btnStart').onclick=()=>{const s=buildSet(); if(!s.length){alert('No hay preguntas en ese conjunto.'); return;} start(s);};
+$('btnNext').onclick=next; $('btnQuit').onclick=()=>{if(confirm('¿Salir del test?')) home();}; $('btnAgain').onclick=()=>start(quizSet.map(x=>x)); $('btnFailed').onclick=()=>{if(failed.length) start(shuffle(failed));}; $('btnHome').onclick=home;
+document.addEventListener('keydown',e=>{ if($('quiz').classList.contains('hidden')) return; if(['1','2','3','4'].includes(e.key)){ const b=$('opts').children[+e.key-1]; if(b&&!b.disabled) b.click(); } if(e.key==='Enter' && !$('btnNext').disabled) next(); });
+initMenu();
+</script>
+</body>
+</html>
